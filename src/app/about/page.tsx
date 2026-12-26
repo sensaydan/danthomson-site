@@ -206,16 +206,6 @@ export default function AboutPage() {
               Medium →
             </a>
           </li>
-          <li>
-            <a
-              href="https://blog.sensay.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-900 link"
-            >
-              Sensay Blog →
-            </a>
-          </li>
         </ul>
       </section>
 

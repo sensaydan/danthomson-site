@@ -5,7 +5,7 @@ import { SITE_URL, SOCIAL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Where Dan Thomson writes: essays and posts on digital immortality, AI, Web3, and entrepreneurship on Medium and the Sensay blog.",
+    "Where Dan Thomson writes: essays and posts on digital immortality, AI, Web3, and entrepreneurship on Medium and X.",
   alternates: { canonical: "/writing" },
   openGraph: {
     url: "/writing",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Writing | Dan Thomson",
     description:
-      "Where to read Dan Thomson: Medium, the Sensay blog, and the Digital Immortality book series.",
+      "Where to read Dan Thomson: Medium, X, and the books.",
   },
 };
 
@@ -27,12 +27,6 @@ const links = [
     href: SOCIAL.medium,
     summary:
       "Longer-form posts on digital immortality, AI replicas, and the ideas behind Sensay.",
-  },
-  {
-    title: "Sensay Blog",
-    href: "https://blog.sensay.io",
-    summary:
-      "Company writing on AI replicas, product updates, and applied research from the Sensay team.",
   },
   {
     title: "Twitter / X: @sensaydan",
