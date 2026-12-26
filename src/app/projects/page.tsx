@@ -1,11 +1,12 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { books } from "@/lib/books";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Dan Thomson's projects: Sensay, Draftr, CLONEZ, Expat Bro, Know-It-All, five books, and angel investments in AI, Web3, and hospitality startups.",
+    "Dan Thomson's projects: Sensay, Sensay Island, Draftr, CLONEZ, Expat Bro, Know-It-All, five books, and angel investments in AI, Web3, and hospitality startups.",
   alternates: { canonical: "/projects" },
   openGraph: {
     url: "/projects",
@@ -20,6 +21,33 @@ export const metadata: Metadata = {
       "Sensay AI, side ventures, books on digital immortality, and angel investments.",
   },
 };
+
+const islandPress = [
+  {
+    outlet: "CNN",
+    date: "May 2026",
+    summary: "Interview on the idea, the risks and what could go wrong",
+    url: "https://www.cnn.com/travel/country-governed-by-ai-sensay-philippines",
+  },
+  {
+    outlet: "UNILAD",
+    date: "May 2026",
+    summary: "Inside the island and its 12,000 would-be e-residents",
+    url: "https://www.unilad.com/technology/worlds-first-ai-governed-country-run-dead-politicians-965681-20260521",
+  },
+  {
+    outlet: "TechRadar",
+    date: "June 2025",
+    summary: "A sceptical look at government by AI",
+    url: "https://www.techradar.com/computing/artificial-intelligence/this-island-is-getting-the-worlds-first-ai-government-but-ive-read-this-story-before-and-it-doesnt-end-well",
+  },
+  {
+    outlet: "Globetrender",
+    date: "June 2025",
+    summary: "The launch and the full AI cabinet",
+    url: "https://globetrender.com/2025/06/03/sensay-island-world-first-ai-governed-nation/",
+  },
+];
 
 const featuredVentures = [
   {
@@ -119,6 +147,61 @@ export default function ProjectsPage() {
             $SNSY Token
           </a>
         </div>
+      </section>
+
+      {/* Sensay Island */}
+      <section id="sensay-island" className="mb-12 scroll-mt-24">
+        <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4">
+          Sensay Island
+        </h2>
+        <Image
+          src="/images/sensay-island.jpg"
+          alt="Aerial view of a small forested island with a white sandbar, ringed by coral reef"
+          width={1400}
+          height={788}
+          sizes="(min-width: 672px) 624px, 100vw"
+          className="w-full h-auto rounded-lg mb-6"
+        />
+        <h3 className="text-lg font-semibold text-neutral-900 mb-2">
+          What if an island were governed by AI?
+        </h3>
+        <p className="text-neutral-600 text-sm leading-relaxed mb-4">
+          Sensay Island is a self-declared micronation in Palawan, the
+          Philippines, and a live experiment in AI governance. Its cabinet is
+          made up of 17 AI replicas of historical figures, with Marcus Aurelius
+          as president and Winston Churchill as prime minister.
+        </p>
+        <a
+          href="https://sensayisland.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-neutral-900 text-sm link"
+        >
+          sensayisland.com →
+        </a>
+        <h3 className="text-sm font-medium text-neutral-900 mt-8 mb-1">
+          In the news
+        </h3>
+        <ul className="divide-y divide-neutral-100 text-sm">
+          {islandPress.map((item) => (
+            <li key={item.url}>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col gap-x-4 py-3 sm:flex-row sm:items-baseline"
+              >
+                <span className="w-28 flex-shrink-0 font-medium text-neutral-900 link">
+                  {item.outlet}
+                </span>
+                <span className="flex-1 text-neutral-600 group-hover:text-neutral-900">
+                  {item.summary}
+                </span>
+                <span className="text-xs text-neutral-500">{item.date}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Ventures Current */}
