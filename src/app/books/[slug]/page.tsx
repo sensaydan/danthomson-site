@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bookLabel, books, getBook } from "@/lib/books";
@@ -25,12 +26,13 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       url,
-      title: `${book.title} — Dan Thomson`,
+      title: `${book.title} | Dan Thomson`,
       description: book.description,
       type: "book",
     },
     twitter: {
-      title: `${book.title} — Dan Thomson`,
+      card: "summary_large_image",
+      title: `${book.title} | Dan Thomson`,
       description: book.description,
     },
   };
@@ -58,6 +60,7 @@ export default async function BookPage({
       url: SITE_URL,
     },
     description: book.description,
+    image: `${SITE_URL}${book.cover}`,
     ...(book.isbn ? { isbn: book.isbn } : {}),
     ...(book.amazonUrl
       ? {
@@ -81,7 +84,12 @@ export default async function BookPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Books", item: `${SITE_URL}/books` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Books",
+        item: `${SITE_URL}/books`,
+      },
       { "@type": "ListItem", position: 3, name: book.title, item: canonical },
     ],
   };
@@ -107,33 +115,48 @@ export default async function BookPage({
         </Link>
       </nav>
 
-      <div className="text-xs text-neutral-400 uppercase tracking-wider mb-2">
-        {bookLabel(book)}
+      <div className="flex flex-col-reverse gap-8 sm:flex-row sm:justify-between">
+        <div>
+          <div className="text-xs text-neutral-400 uppercase tracking-wider mb-2">
+            {bookLabel(book)}
+          </div>
+          <h1 className="text-2xl md:text-3xl font-semibold text-neutral-900 mb-3">
+            {book.title}
+          </h1>
+          <p className="text-neutral-500 mb-8">{book.tagline}</p>
+
+          <section className="mb-10">
+            <p className="text-neutral-700 leading-relaxed">
+              {book.description}
+            </p>
+          </section>
+
+          {book.amazonUrl && (
+            <section className="mb-10">
+              <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
+                Where to buy
+              </h2>
+              <a
+                href={book.amazonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-900 link text-sm"
+              >
+                Buy on Amazon →
+              </a>
+            </section>
+          )}
+        </div>
+        <Image
+          src={book.cover}
+          alt={`Cover of ${book.title}`}
+          width={book.coverSize[0]}
+          height={book.coverSize[1]}
+          sizes="208px"
+          priority
+          className="w-40 sm:w-52 h-auto self-start flex-shrink-0 rounded-sm border border-neutral-200 mb-10"
+        />
       </div>
-      <h1 className="text-2xl md:text-3xl font-semibold text-neutral-900 mb-3">
-        {book.title}
-      </h1>
-      <p className="text-neutral-500 mb-8">{book.tagline}</p>
-
-      <section className="mb-10">
-        <p className="text-neutral-700 leading-relaxed">{book.description}</p>
-      </section>
-
-      {book.amazonUrl && (
-        <section className="mb-10">
-          <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
-            Where to buy
-          </h2>
-          <a
-            href={book.amazonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-900 link text-sm"
-          >
-            Buy on Amazon →
-          </a>
-        </section>
-      )}
 
       <section className="mb-12">
         <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
@@ -161,14 +184,20 @@ export default async function BookPage({
       <section className="pt-8 border-t border-neutral-100 flex flex-wrap justify-between gap-4 text-sm">
         <div>
           {prev && (
-            <Link href={`/books/${prev.slug}`} className="text-neutral-900 link">
+            <Link
+              href={`/books/${prev.slug}`}
+              className="text-neutral-900 link"
+            >
               ← {prev.title}
             </Link>
           )}
         </div>
         <div className="text-right">
           {next && (
-            <Link href={`/books/${next.slug}`} className="text-neutral-900 link">
+            <Link
+              href={`/books/${next.slug}`}
+              className="text-neutral-900 link"
+            >
               {next.title} →
             </Link>
           )}

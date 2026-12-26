@@ -9,12 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/writing" },
   openGraph: {
     url: "/writing",
-    title: "Writing — Dan Thomson",
+    title: "Writing | Dan Thomson",
     description:
       "Essays and posts on digital immortality, AI, Web3, and entrepreneurship.",
   },
   twitter: {
-    title: "Writing — Dan Thomson",
+    card: "summary_large_image",
+    title: "Writing | Dan Thomson",
     description:
       "Where to read Dan Thomson: Medium, the Sensay blog, and the Digital Immortality book series.",
   },
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 const links = [
   {
-    title: "Medium — @asksensay",
+    title: "Medium: @asksensay",
     href: SOCIAL.medium,
     summary:
       "Longer-form posts on digital immortality, AI replicas, and the ideas behind Sensay.",
@@ -34,10 +35,10 @@ const links = [
       "Company writing on AI replicas, product updates, and applied research from the Sensay team.",
   },
   {
-    title: "Twitter / X — @sensaydan",
+    title: "Twitter / X: @sensaydan",
     href: SOCIAL.twitter,
     summary:
-      "Shorter thoughts on AI, Web3, angel investing, and life on the road across 110+ countries.",
+      "Shorter thoughts on AI, Web3, angel investing, and life on the road across 120+ countries.",
   },
 ];
 

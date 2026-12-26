@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Dan Thomson",
   },
   description:
-    "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 110+ countries.",
+    "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 120+ countries.",
   keywords: [
     "Dan Thomson",
     "Sensay",
@@ -33,15 +33,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Dan Thomson", url: SITE_URL }],
   creator: "Dan Thomson",
   publisher: "Dan Thomson",
-  icons: {
-    icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
-  },
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -49,15 +40,7 @@ export const metadata: Metadata = {
     siteName: "Dan Thomson",
     title: "Dan Thomson | Entrepreneur, Author & Founder",
     description:
-      "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 110+ countries.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Dan Thomson — Entrepreneur, Author & Founder",
-      },
-    ],
+      "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 120+ countries.",
   },
   twitter: {
     card: "summary_large_image",
@@ -65,8 +48,7 @@ export const metadata: Metadata = {
     creator: TWITTER_HANDLE,
     title: "Dan Thomson | Entrepreneur, Author & Founder",
     description:
-      "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 110+ countries.",
-    images: ["/og-image.png"],
+      "Founder & CEO of Sensay, building AI digital twins for human legacy. Author, angel investor, and explorer of 120+ countries.",
   },
   robots: {
     index: true,

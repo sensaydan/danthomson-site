@@ -48,7 +48,7 @@ export default function Home() {
 
         <p className="text-neutral-600 leading-relaxed mb-8">
           Philosophy @ King&apos;s College London. MBA @ Cambridge. 
-          110 countries. Based in Mexico City.
+          120+ countries. Based in Mexico City.
         </p>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -108,7 +108,7 @@ export default function Home() {
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-24 flex-shrink-0">Research</span>
-            <span className="text-neutral-600">Digital Replicas for Alzheimer&apos;s & Dementia patients</span>
+            <span className="text-neutral-600">How digital replicas might support people living with dementia</span>
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-24 flex-shrink-0">Investing</span>
@@ -151,7 +151,7 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-4 gap-4 text-center">
           <div>
-            <div className="text-lg font-semibold text-neutral-900">110</div>
+            <div className="text-lg font-semibold text-neutral-900">120+</div>
             <div className="text-xs text-neutral-500">Countries</div>
           </div>
           <div>

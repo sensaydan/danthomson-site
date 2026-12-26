@@ -5,18 +5,19 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Dan Thomson — Founder & CEO of Sensay, author, angel investor, and explorer. Philosophy from King's College London, MBA from Cambridge. Based in Mexico City.",
+    "Dan Thomson: Founder & CEO of Sensay, author, angel investor, and explorer. Philosophy from King's College London, MBA from Cambridge. Based in Mexico City.",
   alternates: { canonical: "/about" },
   openGraph: {
     url: "/about",
-    title: "About — Dan Thomson",
+    title: "About | Dan Thomson",
     description:
-      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author of five books including the Digital Immortality trilogy, angel investor, and explorer of 110 countries.",
+      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author of five books including the Digital Immortality trilogy, angel investor, and explorer of 120+ countries.",
   },
   twitter: {
-    title: "About — Dan Thomson",
+    card: "summary_large_image",
+    title: "About | Dan Thomson",
     description:
-      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author, angel investor, explorer of 110 countries.",
+      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author, angel investor, explorer of 120+ countries.",
   },
 };
 
@@ -75,7 +76,7 @@ export default function AboutPage() {
         </h2>
         <ul className="space-y-2 text-sm text-neutral-600">
           <li>Studying long-term effects of Digital Replicas as business tools, AI assistants, and death/grief tech</li>
-          <li>Studying positive benefits on Alzheimer&apos;s Disease and Dementia patients</li>
+          <li>Exploring whether digital replicas could support people living with Alzheimer&apos;s and dementia, and their families</li>
         </ul>
       </section>
 
@@ -182,7 +183,7 @@ export default function AboutPage() {
           <li>🇦🇶 Antarctica - Explored the last frontier</li>
           <li>🏔️ Everest Base Camp - Trekked to 5,364m</li>
           <li>🇻🇳 Son Doong Cave - World&apos;s largest cave</li>
-          <li>🌍 110 Countries - And counting</li>
+          <li>🌍 120+ Countries - And counting</li>
         </ul>
       </section>
 

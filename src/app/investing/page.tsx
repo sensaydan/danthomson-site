@@ -9,14 +9,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/investing" },
   openGraph: {
     url: "/investing",
-    title: "Investing — Dan Thomson",
+    title: "Investing | Dan Thomson",
     description:
-      "Technology and crypto founders — how to reach out with your company.",
+      "Technology and crypto founders: how to reach out with your company.",
   },
   twitter: {
-    title: "Investing — Dan Thomson",
+    card: "summary_large_image",
+    title: "Investing | Dan Thomson",
     description:
-      "Technology and crypto founders — how to reach out.",
+      "Technology and crypto founders: how to reach out.",
   },
 };
 
@@ -73,7 +74,7 @@ export default function InvestingPage() {
           <Link href="/contact" className="text-neutral-900 link">
             Get in touch
           </Link>
-          {" "}— tell me about your company.
+          {" "}and tell me about your company.
         </p>
       </section>
     </div>

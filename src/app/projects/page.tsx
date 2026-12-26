@@ -5,45 +5,65 @@ import { books } from "@/lib/books";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Dan Thomson's projects: Sensay AI, ExpatBro, Know-It-All, MEtracker, five books, and angel investments in AI, Web3, and hospitality startups.",
+    "Dan Thomson's projects: Sensay, Draftr, CLONEZ, Expat Bro, Know-It-All, five books, and angel investments in AI, Web3, and hospitality startups.",
   alternates: { canonical: "/projects" },
   openGraph: {
     url: "/projects",
-    title: "Projects — Dan Thomson",
+    title: "Projects | Dan Thomson",
     description:
       "Sensay AI, current and past ventures, five books including the digital immortality trilogy, and angel investments across AI, Web3, and hospitality.",
   },
   twitter: {
-    title: "Projects — Dan Thomson",
+    card: "summary_large_image",
+    title: "Projects | Dan Thomson",
     description:
       "Sensay AI, side ventures, books on digital immortality, and angel investments.",
   },
 };
 
-const currentVentures = [
-  { name: "Sensay", url: "https://sensay.io" },
-  { name: "$SNSY", url: "https://snsy.ai" },
-  { name: "Draftr", url: "https://draftr.co" },
-  { name: "Trima", url: "https://trima.co.uk" },
-  { name: "Forget Me Not", url: null, note: "Coming Soon" },
-  { name: "Dgaf.ai", url: "https://dgaf.ai" },
-  { name: "Clonez", url: "https://clonez.io" },
-  { name: "Key Person Replicas", url: "https://kpreplicas.com" },
-  { name: "CelebChat", url: "https://celebchat.app" },
-  { name: "Twim", url: "https://twim.live" },
-  { name: "NEXLY", url: "https://nexly.xyz" },
-  { name: "hirenet.ai", url: "https://hirenet.ai" },
-  { name: "Eternas", url: "https://eternas.ai" },
-  { name: "KOLZ", url: "https://kolz.chat" },
-  { name: "tutorbud", url: "https://tutorbud.co.uk" },
-  { name: "coachbeyond", url: "https://coachbeyond.co.uk" },
-  { name: "expertchat", url: "https://expertchat.co.uk" },
-  { name: "ExpatBro", url: "https://expatbro.co" },
-  { name: "Know-It-All", url: "https://knowitallgame.co.uk" },
-  { name: "MEtracker", url: "https://metracker.live" },
+const featuredVentures = [
+  {
+    name: "Draftr",
+    url: "https://draftr.co",
+    description: "Email AI that learns your voice and pre-drafts your replies.",
+  },
+  {
+    name: "CLONEZ",
+    url: "https://clonez.io",
+    description: "An AI twin that makes your social videos while you run your business.",
+  },
+  {
+    name: "Expat Bro",
+    url: "https://expatbro.co",
+    description: "Straight-talking guides to moving to and living in Latin America.",
+  },
+  {
+    name: "Know-It-All",
+    url: "https://knowitallgame.co.uk",
+    description: "A party game where you bet on what your friends know.",
+  },
 ];
 
+const otherVentures = [
+  { name: "$SNSY", url: "https://snsy.ai" },
+  { name: "KOLZ", url: "https://kolz.chat" },
+  { name: "Trima", url: "https://trima.co.uk" },
+  { name: "TutorBud", url: "https://tutorbud.co.uk" },
+  { name: "Forget Me Not", url: null, note: "Coming soon" },
+];
+
+// Names only: these no longer have a live site to link to.
 const pastVentures = [
+  "CelebChat",
+  "Key Person Replicas",
+  "Eternas",
+  "hirenet.ai",
+  "MEtracker",
+  "Twim",
+  "NEXLY",
+  "Dgaf.ai",
+  "coachbeyond",
+  "expertchat",
   "Rock Crypto Fund",
   "RESTEK",
   "Supernatural",
@@ -104,43 +124,61 @@ export default function ProjectsPage() {
       {/* Ventures Current */}
       <section id="ventures-current" className="mb-12 scroll-mt-24">
         <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4">
-          Ventures - Current
+          Featured Ventures
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm">
-          {currentVentures.map((venture) => (
-            <div key={venture.name}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {featuredVentures.map((venture) => (
+            <a
+              key={venture.name}
+              href={venture.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-lg border border-neutral-200 p-4 transition-colors hover:border-neutral-900"
+            >
+              <h3 className="font-medium text-neutral-900 text-sm">
+                {venture.name}{" "}
+                <span aria-hidden="true" className="text-neutral-400 group-hover:text-neutral-900">
+                  →
+                </span>
+              </h3>
+              <p className="text-neutral-500 text-sm mt-1">{venture.description}</p>
+            </a>
+          ))}
+        </div>
+        <p className="text-sm text-neutral-500 mt-6 mb-2">Also building</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {otherVentures.map((venture) => (
+            <li key={venture.name}>
               {venture.url ? (
                 <a
                   href={venture.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neutral-600 hover:text-neutral-900"
+                  className="text-neutral-900 link"
                 >
                   {venture.name}
                 </a>
               ) : (
                 <span className="text-neutral-600">
-                  {venture.name}
-                  {venture.note && (
-                    <span className="text-neutral-400 text-xs ml-1">({venture.note})</span>
-                  )}
+                  {venture.name}{" "}
+                  <span className="text-neutral-500 text-xs">({venture.note})</span>
                 </span>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Ventures Past */}
       <section id="ventures-past" className="mb-12 scroll-mt-24">
         <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4">
-          Ventures - Past
+          Previous Ventures & Projects
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm text-neutral-500">
+        <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 text-sm text-neutral-500">
           {pastVentures.map((venture) => (
-            <div key={venture}>{venture}</div>
+            <li key={venture}>{venture}</li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Books */}
@@ -209,7 +247,7 @@ export default function ProjectsPage() {
           <div>
             <span className="font-medium text-neutral-900">Hospitality & Travel</span>
             <p className="text-neutral-500">
-              As someone who&apos;s visited 110 countries, I understand what makes 
+              As someone who&apos;s visited 120+ countries, I understand what makes 
               great travel experiences.
             </p>
           </div>

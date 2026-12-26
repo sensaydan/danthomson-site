@@ -4,19 +4,23 @@
 
 export type Book = {
   slug: string;
+  cover: string; // path under /public
+  coverSize: [width: number, height: number];
   title: string;
   tagline: string;
   description: string;
   series?: number; // position in the Digital Immortality trilogy, if part of it
   label?: string; // shown instead of the series position for standalone books
   publishedYear?: number;
-  amazonUrl?: string; // buy links are hidden until this is set
+  amazonUrl?: string; // buy links are hidden if this is missing
   isbn?: string;
 };
 
 export const books: Book[] = [
   {
     slug: "immortality-in-a-digital-age",
+    cover: "/covers/immortality-in-a-digital-age.jpg",
+    coverSize: [500, 750],
     title: "Immortality in a Digital Age",
     tagline: "Book one of the trilogy.",
     description:
@@ -28,6 +32,8 @@ export const books: Book[] = [
   },
   {
     slug: "the-digital-afterlife",
+    cover: "/covers/the-digital-afterlife.jpg",
+    coverSize: [333, 500],
     title: "The Digital Afterlife: Exploring Mind Uploading",
     tagline: "Book two of the trilogy.",
     description:
@@ -38,30 +44,38 @@ export const books: Book[] = [
   },
   {
     slug: "endless-life-after-upload",
-    title: "Endless — Life After Upload",
+    cover: "/covers/endless-life-after-upload.jpg",
+    coverSize: [800, 1192],
+    title: "Endless: Life After Upload",
     tagline: "Book three of the trilogy.",
     description:
-      "The final book in the trilogy. A philosophical exploration of what happens after we upload our minds — identity, meaning, and existence in a digital realm.",
+      "The final book in the trilogy. A philosophical exploration of what happens after we upload our minds: identity, meaning, and existence in a digital realm.",
     series: 3,
     amazonUrl: "https://amzn.eu/d/0bQOK2Zn",
   },
   {
     slug: "the-city-of-2126",
+    cover: "/covers/the-city-of-2126.jpg",
+    coverSize: [800, 1280],
     title: "The City of 2126",
     label: "Non-fiction",
     tagline: "Finding the Best Place on Earth to Build a New Independent City.",
     description:
       "Every city in history was an accident. What would it take to build one on purpose? A thought experiment that starts with the whole planet, narrows it by climate, law, money and people, then scores seven real coastlines and names one.",
     publishedYear: 2026,
+    amazonUrl: "https://amzn.eu/d/038nm3BR",
   },
   {
     slug: "running-fix",
+    cover: "/covers/running-fix.jpg",
+    coverSize: [800, 1280],
     title: "Running Fix",
     label: "Fiction · Novella",
     tagline: "A novella to read in a single evening.",
     description:
       "Andreas Manos built a shipping line in Piraeus from one leased hull. When his daughter asks him for one reason behind fifty years of decisions, he finds he has none he can say. A short, quiet novel about what a family inherits and what it cannot.",
     publishedYear: 2026,
+    amazonUrl: "https://amzn.eu/d/08MyAM0W",
   },
 ];
 

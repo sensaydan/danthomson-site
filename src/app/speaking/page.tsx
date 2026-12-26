@@ -8,16 +8,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/speaking" },
   openGraph: {
     url: "/speaking",
-    title: "Speaking — Dan Thomson",
+    title: "Speaking | Dan Thomson",
     description:
       "Keynotes, panels, corporate events, and university lectures on AI, digital immortality, Web3, and the future of human legacy.",
   },
   twitter: {
-    title: "Speaking — Dan Thomson",
+    card: "summary_large_image",
+    title: "Speaking | Dan Thomson",
     description:
       "Keynotes and panels on AI, digital immortality, Web3, and the explorer's mindset.",
   },
 };
+
+const stages = ["TEDAI", "Web Summit", "TOKEN2049", "HR Tech"];
 
 const topics = [
   {
@@ -30,7 +33,7 @@ const topics = [
   },
   {
     title: "The Explorer's Mindset",
-    description: "How traveling to 100+ countries shaped my approach to business and life.",
+    description: "How travelling to 120+ countries shaped my approach to business and life.",
   },
   {
     title: "Philosophy in Business",
@@ -102,13 +105,14 @@ export default function SpeakingPage() {
         <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4">
           Previous Appearances
         </h2>
-        <p className="text-sm text-neutral-500">
-          International conferences, corporate keynotes, university lectures,
-          and podcast interviews across AI, Web3, and entrepreneurship.
-        </p>
-        <p className="text-xs text-neutral-400 mt-2">
-          A curated list of specific events is being compiled. To request references
-          for a particular audience or format, please{" "}
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm font-medium text-neutral-900 sm:grid-cols-4">
+          {stages.map((stage) => (
+            <li key={stage}>{stage}</li>
+          ))}
+        </ul>
+        <p className="text-sm text-neutral-500 mt-4">
+          And more, including corporate keynotes, university lectures and
+          podcasts. For references,{" "}
           <Link href="/contact" className="text-neutral-900 link">get in touch</Link>.
         </p>
       </section>

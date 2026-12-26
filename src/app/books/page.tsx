@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { seriesBooks, standaloneBooks, type Book } from "@/lib/books";
 import { SITE_URL } from "@/lib/site";
@@ -10,12 +11,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/books" },
   openGraph: {
     url: "/books",
-    title: "Books — Dan Thomson",
+    title: "Books | Dan Thomson",
     description:
       "The City of 2126, the novella Running Fix, and a trilogy on digital immortality and mind uploading.",
   },
   twitter: {
-    title: "Books — Dan Thomson",
+    card: "summary_large_image",
+    title: "Books | Dan Thomson",
     description:
       "The City of 2126, Running Fix, and the Digital Immortality trilogy.",
   },
@@ -23,32 +25,51 @@ export const metadata: Metadata = {
 
 function BookItem({ book }: { book: Book }) {
   return (
-    <li>
-      <div className="text-xs text-neutral-400 uppercase tracking-wider mb-1">
-        {book.series ? `Book ${book.series} of ${seriesBooks.length}` : book.label}
-      </div>
-      <h3 className="text-lg font-semibold text-neutral-900">
-        <Link href={`/books/${book.slug}`} className="link">
-          {book.title}
-        </Link>
-      </h3>
-      <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
-        {book.description}
-      </p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm mt-3">
-        <Link href={`/books/${book.slug}`} className="text-neutral-900 link">
-          Read more →
-        </Link>
-        {book.amazonUrl && (
-          <a
-            href={book.amazonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-neutral-900"
-          >
-            Buy on Amazon
-          </a>
-        )}
+    <li className="flex gap-5">
+      <Link
+        href={`/books/${book.slug}`}
+        className="flex-shrink-0"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <Image
+          src={book.cover}
+          alt=""
+          width={book.coverSize[0]}
+          height={book.coverSize[1]}
+          sizes="112px"
+          className="w-20 sm:w-28 h-auto rounded-sm border border-neutral-200"
+        />
+      </Link>
+      <div>
+        <div className="text-xs text-neutral-400 uppercase tracking-wider mb-1">
+          {book.series
+            ? `Book ${book.series} of ${seriesBooks.length}`
+            : book.label}
+        </div>
+        <h3 className="text-lg font-semibold text-neutral-900">
+          <Link href={`/books/${book.slug}`} className="link">
+            {book.title}
+          </Link>
+        </h3>
+        <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+          {book.description}
+        </p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm mt-3">
+          <Link href={`/books/${book.slug}`} className="text-neutral-900 link">
+            Read more →
+          </Link>
+          {book.amazonUrl && (
+            <a
+              href={book.amazonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-500 hover:text-neutral-900"
+            >
+              Buy on Amazon
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );
@@ -60,7 +81,12 @@ export default function BooksIndex() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Books", item: `${SITE_URL}/books` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Books",
+        item: `${SITE_URL}/books`,
+      },
     ],
   };
 

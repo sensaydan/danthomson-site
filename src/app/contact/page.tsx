@@ -3,16 +3,17 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Dan Thomson — book a call, send an email, or connect on Twitter, LinkedIn, Instagram, Telegram, or GitHub.",
+    "Get in touch with Dan Thomson: book a call, send an email, or connect on Twitter, LinkedIn, Instagram, Telegram, or GitHub.",
   alternates: { canonical: "/contact" },
   openGraph: {
     url: "/contact",
-    title: "Contact — Dan Thomson",
+    title: "Contact | Dan Thomson",
     description:
       "Book a call, email dan@sensay.io, or reach out on your preferred social network.",
   },
   twitter: {
-    title: "Contact — Dan Thomson",
+    card: "summary_large_image",
+    title: "Contact | Dan Thomson",
     description: "Book a call, email, or DM Dan Thomson.",
   },
 };

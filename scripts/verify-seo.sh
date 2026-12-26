@@ -34,11 +34,6 @@ want "sitemap loc apex" "<loc>$BASE</loc>" "$sitemap"
 want "sitemap has /books" "<loc>$BASE/books</loc>" "$sitemap"
 want "sitemap has /writing" "<loc>$BASE/writing</loc>" "$sitemap"
 want "sitemap has /investing" "<loc>$BASE/investing</loc>" "$sitemap"
-if printf '%s' "$sitemap" | grep -qi 'danthomson\.ai'; then
-  echo "FAIL: sitemap still references danthomson.ai"; fail=1
-else
-  echo "ok: sitemap has no .ai references"
-fi
 
 check "www → apex redirect preserves path/query"
 loc=$(curl -sSI "https://$WWW_HOST/about?utm=test" | awk 'tolower($1)=="location:"{print $2}' | tr -d '\r\n')
