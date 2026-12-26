@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -69,6 +70,44 @@ export default function SpeakingPage() {
           Book for an event →
         </a>
       </p>
+
+      {/* Watch */}
+      <section className="mb-12">
+        <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4">
+          Watch
+        </h2>
+        <a
+          href="https://www.youtube.com/watch?v=HCB8GOCmyCE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block"
+        >
+          <span className="relative block overflow-hidden rounded-lg">
+            <Image
+              src="/images/web-summit-2025.jpg"
+              alt=""
+              width={1280}
+              height={720}
+              sizes="(min-width: 672px) 624px, 100vw"
+              className="w-full h-auto"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-neutral-900/80 transition-colors group-hover:bg-neutral-900"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
+                <path d="M6 4l14 8-14 8z" />
+              </svg>
+            </span>
+          </span>
+          <span className="mt-3 block text-sm font-medium text-neutral-900 link">
+            Web Summit 2025: AI offboarding
+          </span>
+          <span className="mt-1 block text-sm text-neutral-500">
+            Watch on YouTube
+          </span>
+        </a>
+      </section>
 
       {/* Topics */}
       <section className="mb-12">
