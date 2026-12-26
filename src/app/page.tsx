@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { books } from "@/lib/books";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -103,7 +104,7 @@ export default function Home() {
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-24 flex-shrink-0">Writing</span>
-            <span className="text-neutral-600">Published third book: &quot;Endless - Life After Upload&quot;</span>
+            <span className="text-neutral-600">New books: &quot;The City of 2126&quot; and &quot;Running Fix&quot;</span>
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-24 flex-shrink-0">Research</span>
@@ -154,7 +155,7 @@ export default function Home() {
             <div className="text-xs text-neutral-500">Countries</div>
           </div>
           <div>
-            <div className="text-lg font-semibold text-neutral-900">3</div>
+            <div className="text-lg font-semibold text-neutral-900">{books.length}</div>
             <div className="text-xs text-neutral-500">Books</div>
           </div>
           <div>

@@ -5,13 +5,13 @@ import { books } from "@/lib/books";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Dan Thomson's projects: Sensay AI, ExpatBro, Know-It-All, MEtracker, three books on digital immortality, and angel investments in AI, Web3, and hospitality startups.",
+    "Dan Thomson's projects: Sensay AI, ExpatBro, Know-It-All, MEtracker, five books, and angel investments in AI, Web3, and hospitality startups.",
   alternates: { canonical: "/projects" },
   openGraph: {
     url: "/projects",
     title: "Projects — Dan Thomson",
     description:
-      "Sensay AI, current and past ventures, the digital immortality book trilogy, and angel investments across AI, Web3, and hospitality.",
+      "Sensay AI, current and past ventures, five books including the digital immortality trilogy, and angel investments across AI, Web3, and hospitality.",
   },
   twitter: {
     title: "Projects — Dan Thomson",
@@ -149,9 +149,8 @@ export default function ProjectsPage() {
           Books
         </h2>
         <p className="text-neutral-600 text-sm leading-relaxed mb-6">
-          A three-book series exploring what it means to live forever through
-          technology — the philosophical implications, the practical applications,
-          and the future of human legacy.
+          A trilogy on what it means to live forever through technology, plus a
+          thought experiment about building a new city and a novella.
         </p>
         <div className="space-y-4">
           {books.map((book) => (
@@ -166,14 +165,16 @@ export default function ProjectsPage() {
                 <Link href={`/books/${book.slug}`} className="text-neutral-900 link">
                   Read more →
                 </Link>
-                <a
-                  href={book.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-500 hover:text-neutral-900"
-                >
-                  Buy on Amazon
-                </a>
+                {book.amazonUrl && (
+                  <a
+                    href={book.amazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-neutral-500 hover:text-neutral-900"
+                  >
+                    Buy on Amazon
+                  </a>
+                )}
               </div>
             </div>
           ))}

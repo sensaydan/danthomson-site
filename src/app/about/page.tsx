@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     url: "/about",
     title: "About — Dan Thomson",
     description:
-      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author of a three-book series on digital immortality, angel investor, and explorer of 110 countries.",
+      "Philosopher turned entrepreneur. Founder & CEO of Sensay, author of five books including the Digital Immortality trilogy, angel investor, and explorer of 110 countries.",
   },
   twitter: {
     title: "About — Dan Thomson",
@@ -74,7 +74,6 @@ export default function AboutPage() {
           Current Research
         </h2>
         <ul className="space-y-2 text-sm text-neutral-600">
-          <li>Writing third book: &quot;Endless - Life After Upload&quot;</li>
           <li>Studying long-term effects of Digital Replicas as business tools, AI assistants, and death/grief tech</li>
           <li>Studying positive benefits on Alzheimer&apos;s Disease and Dementia patients</li>
         </ul>
@@ -124,7 +123,7 @@ export default function AboutPage() {
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-16 flex-shrink-0">2020+</span>
-            <span className="text-neutral-600">Author - Two books on Digital Immortality (third in progress)</span>
+            <span className="text-neutral-600">Author - Five books, including the Digital Immortality trilogy</span>
           </li>
           <li className="flex gap-4">
             <span className="text-neutral-400 w-16 flex-shrink-0">2015+</span>

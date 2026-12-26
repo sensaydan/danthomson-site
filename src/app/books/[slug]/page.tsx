@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { books, getBook } from "@/lib/books";
+import { bookLabel, books, getBook } from "@/lib/books";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { slug: string };
@@ -59,17 +59,21 @@ export default async function BookPage({
     },
     description: book.description,
     ...(book.isbn ? { isbn: book.isbn } : {}),
-    workExample: [
-      {
-        "@type": "Book",
-        url: book.amazonUrl,
-        bookFormat: "https://schema.org/Paperback",
-        potentialAction: {
-          "@type": "BuyAction",
-          target: book.amazonUrl,
-        },
-      },
-    ],
+    ...(book.amazonUrl
+      ? {
+          workExample: [
+            {
+              "@type": "Book",
+              url: book.amazonUrl,
+              bookFormat: "https://schema.org/Paperback",
+              potentialAction: {
+                "@type": "BuyAction",
+                target: book.amazonUrl,
+              },
+            },
+          ],
+        }
+      : {}),
   };
 
   const breadcrumb = {
@@ -82,8 +86,9 @@ export default async function BookPage({
     ],
   };
 
-  const prev = books.find((b) => b.order === book.order - 1);
-  const next = books.find((b) => b.order === book.order + 1);
+  const index = books.indexOf(book);
+  const prev = books[index - 1];
+  const next = books[index + 1];
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-16 md:py-24">
@@ -103,7 +108,7 @@ export default async function BookPage({
       </nav>
 
       <div className="text-xs text-neutral-400 uppercase tracking-wider mb-2">
-        Book {book.order} of 3 · Digital Immortality series
+        {bookLabel(book)}
       </div>
       <h1 className="text-2xl md:text-3xl font-semibold text-neutral-900 mb-3">
         {book.title}
@@ -114,19 +119,21 @@ export default async function BookPage({
         <p className="text-neutral-700 leading-relaxed">{book.description}</p>
       </section>
 
-      <section className="mb-10">
-        <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
-          Where to buy
-        </h2>
-        <a
-          href={book.amazonUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-neutral-900 link text-sm"
-        >
-          Buy on Amazon →
-        </a>
-      </section>
+      {book.amazonUrl && (
+        <section className="mb-10">
+          <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
+            Where to buy
+          </h2>
+          <a
+            href={book.amazonUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-900 link text-sm"
+          >
+            Buy on Amazon →
+          </a>
+        </section>
+      )}
 
       <section className="mb-12">
         <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-3">
