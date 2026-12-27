@@ -103,6 +103,19 @@ export default function Home() {
             <span className="text-neutral-600">Building AI replicas that preserve human wisdom</span>
           </li>
           <li className="flex gap-4">
+            <span className="text-neutral-400 w-24 flex-shrink-0">Expat Bro</span>
+            <span className="text-neutral-600">
+              <a
+                href="https://expatbro.co"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-900 link"
+              >
+                Guides to moving to Latin America
+              </a>
+            </span>
+          </li>
+          <li className="flex gap-4">
             <span className="text-neutral-400 w-24 flex-shrink-0">Writing</span>
             <span className="text-neutral-600">New books: &quot;The City of 2126&quot; and &quot;Running Fix&quot;</span>
           </li>
